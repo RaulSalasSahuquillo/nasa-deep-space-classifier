@@ -1,0 +1,405 @@
+{
+  "n": 2912,
+  "class_totals": {
+    "star": 694,
+    "galaxy": 792,
+    "quasar": 618,
+    "nebula": 147,
+    "planet": 661
+  },
+  "results": {
+    "training/trained_net.pth": {
+      "n": 2912,
+      "accuracy_ci95": [
+        0.92665751059497,
+        0.9444460500374047
+      ],
+      "curated_accuracy": 0.9710144927536232,
+      "curated_n": 1035,
+      "source_balanced_recall": 0.9355788894276756,
+      "accuracy": 0.9361263736263736,
+      "balanced_accuracy": 0.930668594714206,
+      "macro_f1": 0.9344272363679261,
+      "per_class": {
+        "star": {
+          "support": 694,
+          "recall": 0.9020172910662824,
+          "precision": 0.9233038348082596
+        },
+        "galaxy": {
+          "support": 792,
+          "recall": 0.9671717171717171,
+          "precision": 0.941031941031941
+        },
+        "quasar": {
+          "support": 618,
+          "recall": 0.8786407766990292,
+          "precision": 0.877221324717286
+        },
+        "nebula": {
+          "support": 147,
+          "recall": 0.9115646258503401,
+          "precision": 0.9571428571428572
+        },
+        "planet": {
+          "support": 661,
+          "recall": 0.9939485627836612,
+          "precision": 0.9939485627836612
+        }
+      },
+      "per_group_acc": {
+        "galaxy/commons": {
+          "acc": 0.9540816326530612,
+          "n": 196
+        },
+        "galaxy/decals": {
+          "acc": 1.0,
+          "n": 300
+        },
+        "galaxy/nasa": {
+          "acc": 0.9615384615384616,
+          "n": 26
+        },
+        "galaxy/sdss": {
+          "acc": 0.9407407407407408,
+          "n": 270
+        },
+        "nebula/commons": {
+          "acc": 0.916030534351145,
+          "n": 131
+        },
+        "nebula/nasa": {
+          "acc": 0.875,
+          "n": 16
+        },
+        "planet/nasa": {
+          "acc": 0.9939485627836612,
+          "n": 661
+        },
+        "quasar/nasa": {
+          "acc": 0.0,
+          "n": 1
+        },
+        "quasar/sdss": {
+          "acc": 0.880064829821718,
+          "n": 617
+        },
+        "star/nasa": {
+          "acc": 0.5,
+          "n": 4
+        },
+        "star/sdss": {
+          "acc": 0.9914163090128756,
+          "n": 233
+        },
+        "star/sdss_faint": {
+          "acc": 0.7785467128027682,
+          "n": 289
+        },
+        "star/sdss_field": {
+          "acc": 1.0,
+          "n": 168
+        }
+      },
+      "confusion": [
+        [
+          626,
+          4,
+          63,
+          1,
+          0
+        ],
+        [
+          4,
+          766,
+          13,
+          5,
+          4
+        ],
+        [
+          46,
+          29,
+          543,
+          0,
+          0
+        ],
+        [
+          2,
+          11,
+          0,
+          134,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          657
+        ]
+      ]
+    },
+    "training/trained_net_stream_v3.pth": {
+      "n": 2912,
+      "accuracy_ci95": [
+        0.9200968012105183,
+        0.9386604097436023
+      ],
+      "curated_accuracy": 0.9748792270531401,
+      "curated_n": 1035,
+      "source_balanced_recall": 0.916540440988265,
+      "accuracy": 0.929945054945055,
+      "balanced_accuracy": 0.9327189366346131,
+      "macro_f1": 0.9307373885633663,
+      "per_class": {
+        "star": {
+          "support": 694,
+          "recall": 0.8645533141210374,
+          "precision": 0.9508716323296355
+        },
+        "galaxy": {
+          "support": 792,
+          "recall": 0.9368686868686869,
+          "precision": 0.9598965071151359
+        },
+        "quasar": {
+          "support": 618,
+          "recall": 0.9271844660194175,
+          "precision": 0.8162393162393162
+        },
+        "nebula": {
+          "support": 147,
+          "recall": 0.9455782312925171,
+          "precision": 0.9328859060402684
+        },
+        "planet": {
+          "support": 661,
+          "recall": 0.989409984871407,
+          "precision": 0.9954337899543378
+        }
+      },
+      "per_group_acc": {
+        "galaxy/commons": {
+          "acc": 0.9693877551020408,
+          "n": 196
+        },
+        "galaxy/decals": {
+          "acc": 1.0,
+          "n": 300
+        },
+        "galaxy/nasa": {
+          "acc": 0.8461538461538461,
+          "n": 26
+        },
+        "galaxy/sdss": {
+          "acc": 0.8518518518518519,
+          "n": 270
+        },
+        "nebula/commons": {
+          "acc": 0.9541984732824428,
+          "n": 131
+        },
+        "nebula/nasa": {
+          "acc": 0.875,
+          "n": 16
+        },
+        "planet/nasa": {
+          "acc": 0.989409984871407,
+          "n": 661
+        },
+        "quasar/nasa": {
+          "acc": 0.0,
+          "n": 1
+        },
+        "quasar/sdss": {
+          "acc": 0.9286871961102107,
+          "n": 617
+        },
+        "star/nasa": {
+          "acc": 1.0,
+          "n": 4
+        },
+        "star/sdss": {
+          "acc": 0.9613733905579399,
+          "n": 233
+        },
+        "star/sdss_faint": {
+          "acc": 0.7058823529411765,
+          "n": 289
+        },
+        "star/sdss_field": {
+          "acc": 1.0,
+          "n": 168
+        }
+      },
+      "confusion": [
+        [
+          600,
+          4,
+          90,
+          0,
+          0
+        ],
+        [
+          1,
+          742,
+          39,
+          8,
+          2
+        ],
+        [
+          27,
+          18,
+          573,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          0,
+          139,
+          1
+        ],
+        [
+          1,
+          4,
+          0,
+          2,
+          654
+        ]
+      ]
+    },
+    "training/trained_net_stream_v3_final.pth": {
+      "n": 2912,
+      "accuracy_ci95": [
+        0.9259274353435776,
+        0.9438043086578799
+      ],
+      "curated_accuracy": 0.9729468599033816,
+      "curated_n": 1035,
+      "source_balanced_recall": 0.9271168725421387,
+      "accuracy": 0.9354395604395604,
+      "balanced_accuracy": 0.9325768791129756,
+      "macro_f1": 0.9343406221195304,
+      "per_class": {
+        "star": {
+          "support": 694,
+          "recall": 0.8746397694524496,
+          "precision": 0.9499217527386542
+        },
+        "galaxy": {
+          "support": 792,
+          "recall": 0.9532828282828283,
+          "precision": 0.9593392630241423
+        },
+        "quasar": {
+          "support": 618,
+          "recall": 0.9271844660194175,
+          "precision": 0.8364963503649635
+        },
+        "nebula": {
+          "support": 147,
+          "recall": 0.9183673469387755,
+          "precision": 0.9507042253521126
+        },
+        "planet": {
+          "support": 661,
+          "recall": 0.989409984871407,
+          "precision": 0.992412746585736
+        }
+      },
+      "per_group_acc": {
+        "galaxy/commons": {
+          "acc": 0.9693877551020408,
+          "n": 196
+        },
+        "galaxy/decals": {
+          "acc": 1.0,
+          "n": 300
+        },
+        "galaxy/nasa": {
+          "acc": 0.9230769230769231,
+          "n": 26
+        },
+        "galaxy/sdss": {
+          "acc": 0.8925925925925926,
+          "n": 270
+        },
+        "nebula/commons": {
+          "acc": 0.9236641221374046,
+          "n": 131
+        },
+        "nebula/nasa": {
+          "acc": 0.875,
+          "n": 16
+        },
+        "planet/nasa": {
+          "acc": 0.989409984871407,
+          "n": 661
+        },
+        "quasar/nasa": {
+          "acc": 0.0,
+          "n": 1
+        },
+        "quasar/sdss": {
+          "acc": 0.9286871961102107,
+          "n": 617
+        },
+        "star/nasa": {
+          "acc": 1.0,
+          "n": 4
+        },
+        "star/sdss": {
+          "acc": 0.9871244635193133,
+          "n": 233
+        },
+        "star/sdss_faint": {
+          "acc": 0.7093425605536332,
+          "n": 289
+        },
+        "star/sdss_field": {
+          "acc": 1.0,
+          "n": 168
+        }
+      },
+      "confusion": [
+        [
+          607,
+          3,
+          84,
+          0,
+          0
+        ],
+        [
+          2,
+          755,
+          27,
+          5,
+          3
+        ],
+        [
+          27,
+          18,
+          573,
+          0,
+          0
+        ],
+        [
+          2,
+          7,
+          1,
+          135,
+          2
+        ],
+        [
+          1,
+          4,
+          0,
+          2,
+          654
+        ]
+      ]
+    }
+  }
+}

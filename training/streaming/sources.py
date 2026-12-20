@@ -85,6 +85,32 @@ def http_get(url: str, *, params=None, timeout: float = 30, tries: int = 4, stre
     return None
 
 
+TRANSIENT_ERRORS = ("ConnectError", "SSL", "Timeout", "ConnectionError", "RemoteDisconnected", "ReadError",
+                    "ProtocolError", "502", "503", "504", "429", "Temporary failure", "Name or service")
+
+
+def run_with_retry(source, store, stop, retries: int = 5, log=print) -> None:
+    """Run a source; if it died on a transient network error (SSL/connect/5xx...), wait and run it again.
+
+    Re-running is safe: images already stored are skipped by uid, and quotas count what is in the store.
+    A short outage at start-up used to switch off every Hugging Face source silently.
+    """
+    for attempt in range(retries + 1):
+        source.error, source.done = None, False
+        source.run(store, stop)
+        if stop.is_set() or source.error is None:
+            return
+        transient = any(k in source.error for k in TRANSIENT_ERRORS)
+        if not transient or attempt == retries:
+            return
+        wait = min(30 * 2**attempt, 300)
+        log(f"[retry] {source.name}: {source.error[:80]} -> retry {attempt + 1}/{retries} in {wait}s")
+        for _ in range(wait):
+            if stop.is_set():
+                return
+            time.sleep(1)
+
+
 class Source:
     """Base class. Subclasses implement ``run``; ``progress`` is read by the status line."""
 

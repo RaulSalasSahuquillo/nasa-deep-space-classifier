@@ -40,17 +40,22 @@ from torchvision.models import resnet34
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from streaming import CLASS_NAMES  # noqa: E402
-from streaming.sources import build_recipe  # noqa: E402
+from streaming.sources import build_recipe, run_with_retry  # noqa: E402
 from streaming.store import ImageStore  # noqa: E402
 
 TRAINING_DIR = Path(__file__).resolve().parent
 DEFAULT_INIT = TRAINING_DIR / "trained_net.pth"
-DEFAULT_OUT = TRAINING_DIR / "trained_net_stream.pth"
+DEFAULT_OUT = TRAINING_DIR / "trained_net_stream_v3.pth"  # never overwrites the released 1.2 Flash weights
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 # Relative sampling weight of each source group inside a class (also scaled by sqrt(group size)).
-GROUP_WEIGHTS = {"nasa": 1.6, "esa": 1.6, "commons": 1.4, "decals": 1.0, "sdss": 0.9, "sdss_field": 0.7, "sdss_faint": 0.9}
+GROUP_WEIGHTS = {
+    # v2 sources
+    "nasa": 1.6, "esa": 1.6, "commons": 1.4, "decals": 1.0, "sdss": 0.9, "sdss_field": 0.7, "sdss_faint": 0.9,
+    # v3 sources: curated pictures count more than survey cutouts; grayscale spacecraft archives count less
+    "press": 1.5, "apod": 1.2, "gz": 0.8, "cds": 1.3, "pj": 1.0, "voyager": 0.7, "cassini": 0.7, "juno": 0.9, "treks": 0.6,
+}
 
 
 # utils
@@ -67,7 +72,9 @@ class Logger:
 def build_model(init: Path | None, device) -> nn.Module:
     net = resnet34(weights=None)
     net.fc = nn.Linear(net.fc.in_features, len(CLASS_NAMES))
-    if init is not None and init.exists():
+    if init is not None and not init.exists():
+        raise FileNotFoundError(f"weights file not found: {init}")  # never evaluate/train a silently untrained network
+    if init is not None:
         sd = torch.load(init, map_location="cpu", weights_only=True)
         sd = {k.replace("module.", "", 1): v for k, v in sd.items()}
         net.load_state_dict(sd)
@@ -99,7 +106,7 @@ def _gauss_blur(x: torch.Tensor, sigma: float) -> torch.Tensor:
     return F.conv2d(F.pad(x, (0, 0, k // 2, k // 2), mode="reflect"), g.view(1, 1, k, 1).repeat(c, 1, 1, 1), groups=c)
 
 
-def augment(xu8: torch.Tensor, out: int = 224) -> torch.Tensor:
+def augment(xu8: torch.Tensor, out: int = 224, gray_p: float = 0.12) -> torch.Tensor:
     """Astro-aware augmentation on GPU: free rotation, flips, zoom/crop, stretch (gamma), noise, blur."""
     dev = xu8.device
     B = xu8.shape[0]
@@ -128,6 +135,10 @@ def augment(xu8: torch.Tensor, out: int = 224) -> torch.Tensor:
     bm = torch.rand(B, device=dev) < 0.2
     if bm.any():
         x[bm] = _gauss_blur(x[bm], float(random.uniform(0.7, 1.6)))
+    # random grayscale: spacecraft archives (Voyager, Cassini) are monochrome, so colour must not be a planet shortcut
+    gm = torch.rand(B, device=dev) < gray_p
+    if gm.any():
+        x[gm] = x[gm].mean(1, keepdim=True).expand(-1, 3, -1, -1)
     x = x.clamp(0, 1)
     return ((x - MEAN.to(dev)) / STD.to(dev)).contiguous(memory_format=torch.channels_last)
 
@@ -304,15 +315,21 @@ def parse_args():
     p.add_argument("--init", type=Path, default=DEFAULT_INIT)
     p.add_argument("--out", type=Path, default=DEFAULT_OUT)
     p.add_argument("--batch", type=int, default=128)
-    p.add_argument("--lr", type=float, default=2e-4)
+    p.add_argument("--lr", type=float, default=1.2e-4, help="continuing from trained weights: lower than a fresh fine-tune")
     p.add_argument("--wd", type=float, default=0.02)
     p.add_argument("--warmup", type=int, default=300)
     p.add_argument("--decay-steps", type=int, default=6000, help="cosine decay length once streaming has finished")
     p.add_argument("--min-start", type=int, default=600, help="train images per class before the first step")
     p.add_argument("--start-timeout-min", type=float, default=12)
-    p.add_argument("--max-fetch-min", type=float, default=150)
+    p.add_argument("--max-fetch-min", type=float, default=240)
+    p.add_argument("--stall-min", type=float, default=15,
+                   help="start the decay phase when the image count grew <0.5%% in this many minutes (slow providers keep dripping otherwise)")
+    p.add_argument("--res-early", type=int, default=176, help="training resolution while streaming (the decay phase always uses 224)")
+    p.add_argument("--recipe", choices=["v2", "v3"], default="v3")
+    p.add_argument("--scale", type=float, default=1.0, help="multiplies every v3 source quota (use <1 for smoke tests)")
+    p.add_argument("--no-apod", action="store_true", help="exclude the APOD groups (photographer-copyrighted pictures)")
     p.add_argument("--eval-every", type=int, default=1000)
-    p.add_argument("--val-fraction", type=float, default=0.03)
+    p.add_argument("--val-fraction", type=float, default=0.05, help="MUST stay 0.05: the held-out evaluations assume the same split")
     p.add_argument("--label-smoothing", type=float, default=0.05)
     p.add_argument("--only", nargs="*", help="restrict to these source names (debug)")
     p.add_argument("--seed", type=int, default=0)
@@ -336,10 +353,16 @@ def main():
     # streaming
     store = ImageStore(val_fraction=args.val_fraction, seed=args.seed)
     stop_fetch = threading.Event()
-    sources = [s for s in build_recipe(args.target) if not args.only or s.name in args.only]
+    if args.recipe == "v3":
+        from streaming.recipe import build_recipe_v3  # noqa: E402
+
+        all_sources = build_recipe_v3(args.target, include_apod=not args.no_apod, scale=args.scale)
+    else:
+        all_sources = build_recipe(args.target)
+    sources = [s for s in all_sources if not args.only or s.name in args.only]
     fetch_threads = []
     for s in sources:
-        t = threading.Thread(target=s.run, args=(store, stop_fetch), name=s.name, daemon=True)
+        t = threading.Thread(target=run_with_retry, args=(s, store, stop_fetch), kwargs={"log": log}, name=s.name, daemon=True)
         t.start()
         fetch_threads.append(t)
     t_fetch0 = time.time()
@@ -403,8 +426,19 @@ def main():
         return m
 
     log("training loop started")
+    ok_hist = []  # (time, accepted images) samples, to detect a stalled download phase
     while not interrupted.is_set():
-        if decay_start is None and (fetch_done() or (time.time() - t_fetch0) > args.max_fetch_min * 60):
+        if decay_start is None:
+            now = time.time()
+            if not ok_hist or now - ok_hist[-1][0] >= 60:
+                ok_hist.append((now, store.stats['ok']))
+        stalled = False
+        if decay_start is None and args.stall_min > 0 and len(ok_hist) > 2 and time.time() - t_fetch0 > 20 * 60:
+            old = [o for t, o in ok_hist if time.time() - t >= args.stall_min * 60]
+            if old and (ok_hist[-1][1] - old[-1]) < 0.005 * max(1, ok_hist[-1][1]):
+                stalled = True
+                log(f"download phase stalled (<0.5% new images in {args.stall_min:.0f} min): stopping the slow providers")
+        if decay_start is None and (stalled or fetch_done() or (time.time() - t_fetch0) > args.max_fetch_min * 60):
             stop_fetch.set()
             decay_start = step
             log(f"streaming finished -> cosine decay for {args.decay_steps} steps | " + status())
@@ -421,7 +455,7 @@ def main():
         for g, b in zip(opt.param_groups, base_lrs):
             g["lr"] = b * s
         model.train()
-        xa = augment(x)
+        xa = augment(x, out=args.res_early if decay_start is None else 224)
         with torch.autocast("cuda", dtype=torch.bfloat16):
             logits = model(xa)
             loss = crit(logits.float(), y)

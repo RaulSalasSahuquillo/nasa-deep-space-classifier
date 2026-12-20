@@ -1,0 +1,163 @@
+[09:02:08] run dir: /home/rsalas/Documentos/NASA_TRAINING/training/stream_runs/20261220_090208
+[09:02:08] args: {'target': 20000, 'init': PosixPath('/home/rsalas/Documentos/NASA_TRAINING/training/trained_net.pth'), 'out': PosixPath('/home/rsalas/Documentos/NASA_TRAINING/training/trained_net_stream_v3.pth'), 'batch': 128, 'lr': 0.00012, 'wd': 0.02, 'warmup': 300, 'decay_steps': 6000, 'min_start': 600, 'start_timeout_min': 12, 'max_fetch_min': 240, 'res_early': 176, 'recipe': 'v3', 'scale': 1.0, 'no_apod': False, 'eval_every': 1000, 'val_fraction': 0.05, 'label_smoothing': 0.05, 'only': None, 'seed': 0}
+[09:02:08] streaming started: 31 sources -> RAM only (no disk writes)
+[09:02:08] warming up: star=0 galaxy=0 quasar=0 nebula=0 planet=0 | ok=0 dupImg=0 conflict=0 bad=0 | RAM=0MB
+[09:02:30] warming up: star=161 galaxy=451 quasar=34 nebula=306 planet=454 | ok=1406 dupImg=89 conflict=3 bad=70 | RAM=22MB
+[09:02:50] warming up: star=420 galaxy=1223 quasar=115 nebula=483 planet=984 | ok=3225 dupImg=136 conflict=10 bad=127 | RAM=49MB
+[09:03:11] warming up: star=786 galaxy=2173 quasar=230 nebula=799 planet=1386 | ok=5374 dupImg=192 conflict=19 bad=191 | RAM=80MB
+[09:03:32] warming up: star=1179 galaxy=3092 quasar=350 nebula=1020 planet=2043 | ok=7684 dupImg=236 conflict=21 bad=233 | RAM=111MB
+[09:03:53] warming up: star=1537 galaxy=3880 quasar=453 nebula=1295 planet=2607 | ok=9772 dupImg=315 conflict=23 bad=293 | RAM=140MB
+[09:04:14] warming up: star=1853 galaxy=4606 quasar=543 nebula=1504 planet=3200 | ok=11706 dupImg=407 conflict=28 bad=353 | RAM=166MB
+[09:04:34] start training with: star=2225 galaxy=5530 quasar=663 nebula=1758 planet=3656 | ok=13832 dupImg=445 conflict=34 bad=393 | RAM=197MB
+[09:04:37] training loop started
+[09:05:33] step    100 loss=0.7080 acc=82.7% lr=4.00e-05 228 img/s [streaming] | star=2910 galaxy=7255 quasar=870 nebula=2153 planet=4873 | ok=18061 dupImg=625 conflict=43 bad=528 | RAM=260MB
+[09:06:24] step    200 loss=0.5413 acc=87.8% lr=8.00e-05 241 img/s [streaming] | star=3423 galaxy=8642 quasar=1012 nebula=2482 planet=5662 | ok=21221 dupImg=840 conflict=61 bad=645 | RAM=306MB
+[09:07:11] step    300 loss=0.4565 acc=90.5% lr=1.20e-04 249 img/s [streaming] | star=3943 galaxy=10007 quasar=1151 nebula=2813 planet=6426 | ok=24340 dupImg=1067 conflict=83 bad=730 | RAM=349MB
+[09:08:05] step    400 loss=0.4294 acc=91.8% lr=1.20e-04 246 img/s [streaming] | star=4451 galaxy=11348 quasar=1287 nebula=3184 planet=7548 | ok=27818 dupImg=1217 conflict=108 bad=787 | RAM=403MB
+[09:08:58] step    500 loss=0.4086 acc=92.5% lr=1.20e-04 245 img/s [streaming] | star=4979 galaxy=12675 quasar=1427 nebula=3551 planet=8497 | ok=31129 dupImg=1414 conflict=128 bad=922 | RAM=453MB
+[09:09:45] step    600 loss=0.4071 acc=92.3% lr=1.20e-04 249 img/s [streaming] | star=5497 galaxy=13898 quasar=1572 nebula=3820 planet=9396 | ok=34183 dupImg=1573 conflict=135 bad=1119 | RAM=498MB
+[09:10:38] step    700 loss=0.4007 acc=92.5% lr=1.20e-04 249 img/s [streaming] | star=6010 galaxy=15113 quasar=1727 nebula=4066 planet=10394 | ok=37310 dupImg=1714 conflict=150 bad=1248 | RAM=546MB
+[09:11:24] step    800 loss=0.3878 acc=93.1% lr=1.20e-04 252 img/s [streaming] | star=6513 galaxy=16297 quasar=1880 nebula=4164 planet=11419 | ok=40273 dupImg=1892 conflict=163 bad=1369 | RAM=591MB
+[09:12:03] step    900 loss=0.3888 acc=93.0% lr=1.20e-04 258 img/s [streaming] | star=7068 galaxy=17606 quasar=2043 nebula=4261 planet=11959 | ok=42937 dupImg=2169 conflict=182 bad=1459 | RAM=627MB
+[09:12:43] step   1000 loss=0.3783 acc=93.5% lr=1.20e-04 264 img/s [streaming] | star=7626 galaxy=18695 quasar=2208 nebula=4370 planet=12577 | ok=45476 dupImg=2458 conflict=196 bad=1584 | RAM=662MB
+[09:12:58] EVAL[periodic] step=1000 n=2218 acc=95.09% bacc=91.94% f1=91.49% | star:91.1 galaxy:96.8 quasar:81.7 nebula:91.7 planet:98.4
+[09:13:35] step   1100 loss=0.3816 acc=93.3% lr=1.20e-04 262 img/s [streaming] | star=8357 galaxy=19725 quasar=2422 nebula=4457 planet=13631 | ok=48592 dupImg=2878 conflict=214 bad=1750 | RAM=704MB
+[09:14:18] step   1200 loss=0.3692 acc=94.0% lr=1.20e-04 264 img/s [streaming] | star=8876 galaxy=20478 quasar=2582 nebula=4566 planet=14465 | ok=50967 dupImg=3180 conflict=231 bad=2034 | RAM=736MB
+[09:14:59] step   1300 loss=0.3680 acc=93.9% lr=1.20e-04 268 img/s [streaming] | star=9425 galaxy=21327 quasar=2752 nebula=4675 planet=15011 | ok=53190 dupImg=3466 conflict=247 bad=2214 | RAM=765MB
+[09:15:37] step   1400 loss=0.3655 acc=93.9% lr=1.20e-04 272 img/s [streaming] | star=10114 galaxy=22243 quasar=2945 nebula=4761 planet=15568 | ok=55631 dupImg=3688 conflict=257 bad=2316 | RAM=796MB
+[09:16:16] step   1500 loss=0.3643 acc=94.0% lr=1.20e-04 274 img/s [streaming] | star=11117 galaxy=23895 quasar=3270 nebula=4875 planet=16051 | ok=59208 dupImg=3794 conflict=258 bad=2429 | RAM=841MB
+[09:16:57] step   1600 loss=0.3498 acc=94.9% lr=1.20e-04 277 img/s [streaming] | star=12035 galaxy=25549 quasar=3589 nebula=4963 planet=16622 | ok=62758 dupImg=3869 conflict=260 bad=2575 | RAM=886MB
+[09:17:34] step   1700 loss=0.3539 acc=94.6% lr=1.20e-04 280 img/s [streaming] | star=12956 galaxy=26070 quasar=3880 nebula=5023 planet=17401 | ok=65330 dupImg=3935 conflict=265 bad=2703 | RAM=916MB
+[09:18:12] step   1800 loss=0.3546 acc=94.6% lr=1.20e-04 282 img/s [streaming] | star=13988 galaxy=26287 quasar=4293 nebula=5095 planet=18051 | ok=67714 dupImg=4034 conflict=266 bad=2964 | RAM=943MB
+[09:18:47] step   1900 loss=0.3528 acc=94.6% lr=1.20e-04 286 img/s [streaming] | star=14779 galaxy=26512 quasar=5005 nebula=5149 planet=18514 | ok=69959 dupImg=4121 conflict=272 bad=3160 | RAM=966MB
+[09:19:15] EVAL[periodic] step=2000 n=3493 acc=94.62% bacc=92.63% f1=91.73% | star:90.5 galaxy:96.8 quasar:87.5 nebula:90.0 planet:98.4
+[09:19:40] step   2100 loss=0.3553 acc=94.3% lr=1.20e-04 298 img/s [streaming] | star=15732 galaxy=26844 quasar=6395 nebula=5190 planet=18944 | ok=73105 dupImg=4188 conflict=276 bad=3362 | RAM=994MB
+[09:20:26] step   2300 loss=0.3530 acc=94.2% lr=1.20e-04 310 img/s [streaming] | star=16084 galaxy=27230 quasar=7996 nebula=5199 planet=19237 | ok=75746 dupImg=4250 conflict=277 bad=3572 | RAM=1018MB
+[09:21:08] step   2500 loss=0.3537 acc=94.1% lr=1.20e-04 323 img/s [streaming] | star=16084 galaxy=27527 quasar=9726 nebula=5199 planet=19578 | ok=78114 dupImg=4301 conflict=282 bad=3775 | RAM=1040MB
+[09:21:48] step   2700 loss=0.3491 acc=94.7% lr=1.20e-04 335 img/s [streaming] | star=16084 galaxy=27714 quasar=11431 nebula=5199 planet=19874 | ok=80302 dupImg=4301 conflict=282 bad=3946 | RAM=1059MB
+[09:22:29] step   2900 loss=0.3484 acc=94.4% lr=1.20e-04 346 img/s [streaming] | star=16084 galaxy=27953 quasar=13177 nebula=5199 planet=20167 | ok=82580 dupImg=4301 conflict=282 bad=4121 | RAM=1078MB
+[09:22:54] EVAL[periodic] step=3000 n=4087 acc=94.27% bacc=93.09% f1=93.03% | star:90.0 galaxy:96.9 quasar:88.9 nebula:90.8 planet:98.8
+[09:23:15] step   3100 loss=0.3449 acc=94.6% lr=1.20e-04 355 img/s [streaming] | star=16084 galaxy=28199 quasar=15154 nebula=5199 planet=20547 | ok=85183 dupImg=4301 conflict=282 bad=4317 | RAM=1101MB
+[09:23:55] step   3300 loss=0.3440 acc=94.7% lr=1.20e-04 365 img/s [streaming] | star=16084 galaxy=28392 quasar=15753 nebula=5199 planet=20758 | ok=86186 dupImg=4301 conflict=282 bad=4412 | RAM=1110MB
+[09:24:36] step   3500 loss=0.3402 acc=94.8% lr=1.20e-04 373 img/s [streaming] | star=16084 galaxy=28573 quasar=15753 nebula=5199 planet=21048 | ok=86657 dupImg=4301 conflict=282 bad=4441 | RAM=1116MB
+[09:25:17] step   3700 loss=0.3354 acc=95.1% lr=1.20e-04 382 img/s [streaming] | star=16084 galaxy=28772 quasar=15753 nebula=5199 planet=21461 | ok=87269 dupImg=4301 conflict=282 bad=4451 | RAM=1124MB
+[09:25:58] step   3900 loss=0.3381 acc=95.0% lr=1.20e-04 390 img/s [streaming] | star=16084 galaxy=28943 quasar=15753 nebula=5199 planet=21818 | ok=87797 dupImg=4301 conflict=282 bad=4460 | RAM=1129MB
+[09:26:24] EVAL[periodic] step=4000 n=4267 acc=94.47% bacc=93.64% f1=93.42% | star:89.8 galaxy:96.6 quasar:90.3 nebula:92.7 planet:98.8
+[09:26:44] step   4100 loss=0.3364 acc=95.1% lr=1.20e-04 395 img/s [streaming] | star=16084 galaxy=29174 quasar=15753 nebula=5199 planet=22176 | ok=88386 dupImg=4301 conflict=282 bad=4475 | RAM=1136MB
+[09:27:25] step   4300 loss=0.3336 acc=95.0% lr=1.20e-04 402 img/s [streaming] | star=16084 galaxy=29362 quasar=15753 nebula=5199 planet=22469 | ok=88867 dupImg=4301 conflict=282 bad=4497 | RAM=1142MB
+[09:28:07] step   4500 loss=0.3434 acc=94.6% lr=1.20e-04 408 img/s [streaming] | star=16084 galaxy=29565 quasar=15753 nebula=5199 planet=22828 | ok=89429 dupImg=4301 conflict=282 bad=4518 | RAM=1148MB
+[09:28:48] step   4700 loss=0.3325 acc=95.0% lr=1.20e-04 414 img/s [streaming] | star=16084 galaxy=29768 quasar=15753 nebula=5199 planet=23057 | ok=89861 dupImg=4301 conflict=282 bad=4533 | RAM=1153MB
+[09:29:30] step   4900 loss=0.3363 acc=95.0% lr=1.20e-04 420 img/s [streaming] | star=16084 galaxy=29950 quasar=15753 nebula=5199 planet=23340 | ok=90326 dupImg=4301 conflict=282 bad=4547 | RAM=1158MB
+[09:29:55] EVAL[periodic] step=5000 n=4393 acc=94.92% bacc=93.74% f1=93.72% | star:89.3 galaxy:97.2 quasar:91.2 nebula:91.6 planet:99.3
+[09:30:16] step   5100 loss=0.3278 acc=95.4% lr=1.20e-04 424 img/s [streaming] | star=16084 galaxy=30179 quasar=15753 nebula=5199 planet=23680 | ok=90895 dupImg=4301 conflict=282 bad=4551 | RAM=1164MB
+[09:30:58] step   5300 loss=0.3354 acc=95.0% lr=1.20e-04 429 img/s [streaming] | star=16084 galaxy=30369 quasar=15753 nebula=5199 planet=24074 | ok=91479 dupImg=4301 conflict=282 bad=4575 | RAM=1171MB
+[09:31:40] step   5500 loss=0.3252 acc=95.5% lr=1.20e-04 434 img/s [streaming] | star=16084 galaxy=30543 quasar=15753 nebula=5199 planet=24476 | ok=92055 dupImg=4301 conflict=282 bad=4583 | RAM=1177MB
+[09:32:22] step   5700 loss=0.3296 acc=95.3% lr=1.20e-04 438 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=24786 | ok=92367 dupImg=4301 conflict=282 bad=4589 | RAM=1180MB
+[09:33:03] step   5900 loss=0.3300 acc=95.2% lr=1.20e-04 443 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=25112 | ok=92693 dupImg=4301 conflict=282 bad=4608 | RAM=1183MB
+[09:33:29] EVAL[periodic] step=6000 n=4479 acc=94.86% bacc=93.71% f1=93.61% | star:89.5 galaxy:97.0 quasar:91.1 nebula:92.0 planet:99.1
+[09:33:50] step   6100 loss=0.3250 acc=95.4% lr=1.20e-04 445 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=25470 | ok=93051 dupImg=4301 conflict=282 bad=4632 | RAM=1186MB
+[09:34:31] step   6300 loss=0.3279 acc=95.5% lr=1.20e-04 449 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=25751 | ok=93332 dupImg=4301 conflict=282 bad=4660 | RAM=1189MB
+[09:35:14] step   6500 loss=0.3285 acc=95.2% lr=1.20e-04 453 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=26123 | ok=93704 dupImg=4301 conflict=282 bad=4683 | RAM=1192MB
+[09:35:55] step   6700 loss=0.3276 acc=95.3% lr=1.20e-04 457 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=26387 | ok=93968 dupImg=4301 conflict=282 bad=4699 | RAM=1195MB
+[09:36:37] step   6900 loss=0.3303 acc=95.2% lr=1.20e-04 460 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=26707 | ok=94288 dupImg=4301 conflict=282 bad=4730 | RAM=1198MB
+[09:37:04] EVAL[periodic] step=7000 n=4545 acc=94.92% bacc=93.72% f1=93.55% | star:89.2 galaxy:97.1 quasar:90.8 nebula:92.4 planet:99.1
+[09:37:25] step   7100 loss=0.3273 acc=95.3% lr=1.20e-04 462 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=27076 | ok=94657 dupImg=4301 conflict=282 bad=4749 | RAM=1202MB
+[09:38:07] step   7300 loss=0.3285 acc=95.2% lr=1.20e-04 465 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=27416 | ok=94997 dupImg=4301 conflict=282 bad=4772 | RAM=1205MB
+[09:38:48] step   7500 loss=0.3252 acc=95.4% lr=1.20e-04 468 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=27742 | ok=95323 dupImg=4301 conflict=282 bad=4788 | RAM=1208MB
+[09:39:30] step   7700 loss=0.3301 acc=95.3% lr=1.20e-04 471 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=28008 | ok=95589 dupImg=4301 conflict=282 bad=4795 | RAM=1210MB
+[09:40:13] step   7900 loss=0.3222 acc=95.5% lr=1.20e-04 473 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=28188 | ok=95769 dupImg=4301 conflict=282 bad=4795 | RAM=1211MB
+[09:40:40] EVAL[periodic] step=8000 n=4604 acc=95.16% bacc=94.01% f1=93.80% | star:88.8 galaxy:97.1 quasar:92.4 nebula:92.7 planet:99.0
+[09:41:01] step   8100 loss=0.3249 acc=95.4% lr=1.20e-04 475 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=28436 | ok=96017 dupImg=4301 conflict=282 bad=4795 | RAM=1213MB
+[09:41:44] step   8300 loss=0.3205 acc=95.7% lr=1.20e-04 477 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=28680 | ok=96261 dupImg=4301 conflict=282 bad=4795 | RAM=1215MB
+[09:42:27] step   8500 loss=0.3271 acc=95.3% lr=1.20e-04 479 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=28983 | ok=96564 dupImg=4301 conflict=282 bad=4795 | RAM=1217MB
+[09:43:09] step   8700 loss=0.3207 acc=95.6% lr=1.20e-04 482 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=29217 | ok=96798 dupImg=4301 conflict=282 bad=4795 | RAM=1219MB
+[09:43:52] step   8900 loss=0.3238 acc=95.5% lr=1.20e-04 484 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=29431 | ok=97012 dupImg=4301 conflict=282 bad=4795 | RAM=1221MB
+[09:44:19] EVAL[periodic] step=9000 n=4645 acc=94.96% bacc=93.69% f1=93.52% | star:88.8 galaxy:96.9 quasar:91.9 nebula:92.0 planet:98.9
+[09:44:40] step   9100 loss=0.3234 acc=95.6% lr=1.20e-04 485 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=29669 | ok=97250 dupImg=4301 conflict=282 bad=4795 | RAM=1222MB
+[09:45:23] step   9300 loss=0.3209 acc=95.6% lr=1.20e-04 487 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=29937 | ok=97518 dupImg=4301 conflict=282 bad=4795 | RAM=1224MB
+[09:46:06] step   9500 loss=0.3193 acc=95.8% lr=1.20e-04 489 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=30193 | ok=97774 dupImg=4301 conflict=282 bad=4795 | RAM=1225MB
+[09:46:49] step   9700 loss=0.3221 acc=95.6% lr=1.20e-04 490 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=30465 | ok=98046 dupImg=4301 conflict=282 bad=4795 | RAM=1227MB
+[09:47:32] step   9900 loss=0.3210 acc=95.6% lr=1.20e-04 492 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=30756 | ok=98337 dupImg=4301 conflict=282 bad=4795 | RAM=1229MB
+[09:48:03] EVAL[periodic] step=10000 n=4755 acc=95.42% bacc=94.29% f1=93.93% | star:89.2 galaxy:97.2 quasar:92.0 nebula:93.9 planet:99.2
+[09:48:27] step  10100 loss=0.3209 acc=95.6% lr=1.20e-04 492 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=31087 | ok=98668 dupImg=4301 conflict=282 bad=4795 | RAM=1232MB
+[09:49:10] step  10300 loss=0.3204 acc=95.4% lr=1.20e-04 493 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=31346 | ok=98927 dupImg=4301 conflict=282 bad=4795 | RAM=1234MB
+[09:49:52] step  10500 loss=0.3222 acc=95.4% lr=1.20e-04 495 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=31557 | ok=99138 dupImg=4301 conflict=282 bad=4795 | RAM=1235MB
+[09:50:35] step  10700 loss=0.3155 acc=95.9% lr=1.20e-04 497 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=31765 | ok=99346 dupImg=4301 conflict=282 bad=4795 | RAM=1237MB
+[09:51:18] step  10900 loss=0.3213 acc=95.5% lr=1.20e-04 498 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=32041 | ok=99622 dupImg=4301 conflict=282 bad=4795 | RAM=1239MB
+[09:51:46] EVAL[periodic] step=11000 n=4836 acc=95.37% bacc=94.01% f1=93.77% | star:89.6 galaxy:97.2 quasar:91.5 nebula:92.7 planet:99.1
+[09:52:07] step  11100 loss=0.3200 acc=95.6% lr=1.20e-04 498 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=32306 | ok=99887 dupImg=4301 conflict=282 bad=4795 | RAM=1240MB
+[09:52:51] step  11300 loss=0.3225 acc=95.6% lr=1.20e-04 500 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=32574 | ok=100155 dupImg=4301 conflict=282 bad=4795 | RAM=1243MB
+[09:53:34] step  11500 loss=0.3210 acc=95.6% lr=1.20e-04 501 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=32907 | ok=100488 dupImg=4301 conflict=282 bad=4795 | RAM=1245MB
+[09:54:17] step  11700 loss=0.3207 acc=95.7% lr=1.20e-04 502 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=33221 | ok=100802 dupImg=4301 conflict=282 bad=4795 | RAM=1247MB
+[09:55:00] step  11900 loss=0.3217 acc=95.4% lr=1.20e-04 504 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=33539 | ok=101120 dupImg=4301 conflict=282 bad=4795 | RAM=1250MB
+[09:55:28] EVAL[periodic] step=12000 n=4900 acc=95.29% bacc=93.83% f1=93.52% | star:89.3 galaxy:97.0 quasar:91.3 nebula:92.4 planet:99.1
+[09:55:52] step  12100 loss=0.3119 acc=96.0% lr=1.20e-04 504 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=33855 | ok=101436 dupImg=4301 conflict=282 bad=4795 | RAM=1252MB
+[09:56:35] step  12300 loss=0.3132 acc=95.9% lr=1.20e-04 505 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34138 | ok=101719 dupImg=4301 conflict=282 bad=4795 | RAM=1254MB
+[09:57:18] step  12500 loss=0.3141 acc=96.0% lr=1.20e-04 506 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34464 | ok=102045 dupImg=4301 conflict=282 bad=4795 | RAM=1256MB
+[09:58:01] step  12700 loss=0.3147 acc=95.9% lr=1.20e-04 507 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34598 | ok=102179 dupImg=4301 conflict=282 bad=4795 | RAM=1257MB
+[09:58:45] step  12900 loss=0.3163 acc=95.8% lr=1.20e-04 508 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34614 | ok=102195 dupImg=4301 conflict=282 bad=4795 | RAM=1257MB
+[09:59:12] EVAL[periodic] step=13000 n=4990 acc=95.41% bacc=93.94% f1=93.70% | star:88.8 galaxy:96.9 quasar:92.0 nebula:92.7 planet:99.2
+[09:59:33] step  13100 loss=0.3153 acc=95.7% lr=1.20e-04 509 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34640 | ok=102221 dupImg=4301 conflict=282 bad=4795 | RAM=1257MB
+[10:00:15] step  13300 loss=0.3109 acc=96.0% lr=1.20e-04 510 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34670 | ok=102251 dupImg=4301 conflict=282 bad=4795 | RAM=1257MB
+[10:00:59] step  13500 loss=0.3168 acc=95.8% lr=1.20e-04 511 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34706 | ok=102287 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:01:41] step  13700 loss=0.3142 acc=95.9% lr=1.20e-04 512 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34744 | ok=102325 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:02:24] step  13900 loss=0.3158 acc=95.7% lr=1.20e-04 513 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34781 | ok=102362 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:02:51] EVAL[periodic] step=14000 n=4991 acc=95.53% bacc=93.99% f1=93.77% | star:89.5 galaxy:96.8 quasar:91.9 nebula:92.4 planet:99.5
+[10:03:12] step  14100 loss=0.3202 acc=95.4% lr=1.20e-04 513 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34809 | ok=102390 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:03:55] step  14300 loss=0.3126 acc=96.0% lr=1.20e-04 514 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34828 | ok=102409 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:04:38] step  14500 loss=0.3151 acc=95.9% lr=1.20e-04 515 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34849 | ok=102430 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:05:21] step  14700 loss=0.3087 acc=96.2% lr=1.20e-04 516 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34867 | ok=102448 dupImg=4301 conflict=282 bad=4795 | RAM=1258MB
+[10:06:03] step  14900 loss=0.3160 acc=95.5% lr=1.20e-04 517 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34888 | ok=102469 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:06:31] EVAL[periodic] step=15000 n=4992 acc=95.45% bacc=93.92% f1=93.67% | star:89.3 galaxy:96.9 quasar:91.7 nebula:92.4 planet:99.3
+[10:06:52] step  15100 loss=0.3154 acc=95.7% lr=1.20e-04 517 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34916 | ok=102497 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:07:34] step  15300 loss=0.3135 acc=95.9% lr=1.20e-04 518 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34943 | ok=102524 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:08:17] step  15500 loss=0.3144 acc=95.8% lr=1.20e-04 519 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34970 | ok=102551 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:09:00] step  15700 loss=0.3168 acc=95.7% lr=1.20e-04 520 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=34995 | ok=102576 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:09:43] step  15900 loss=0.3123 acc=95.9% lr=1.20e-04 521 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35014 | ok=102595 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:10:09] EVAL[periodic] step=16000 n=4992 acc=95.59% bacc=94.04% f1=93.79% | star:89.1 galaxy:97.0 quasar:92.2 nebula:92.4 planet:99.5
+[10:10:31] step  16100 loss=0.3108 acc=95.8% lr=1.20e-04 521 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35041 | ok=102622 dupImg=4301 conflict=282 bad=4795 | RAM=1259MB
+[10:11:13] step  16300 loss=0.3140 acc=95.9% lr=1.20e-04 522 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35072 | ok=102653 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:11:57] step  16500 loss=0.3139 acc=95.9% lr=1.20e-04 523 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35107 | ok=102688 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:12:40] step  16700 loss=0.3167 acc=95.8% lr=1.20e-04 524 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35141 | ok=102722 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:13:23] step  16900 loss=0.3098 acc=96.2% lr=1.20e-04 524 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35178 | ok=102759 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:13:49] EVAL[periodic] step=17000 n=4992 acc=95.53% bacc=94.14% f1=93.86% | star:88.7 galaxy:97.0 quasar:92.1 nebula:93.5 planet:99.4
+[10:14:11] step  17100 loss=0.3131 acc=95.9% lr=1.20e-04 524 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35216 | ok=102797 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:14:54] step  17300 loss=0.3139 acc=95.9% lr=1.20e-04 525 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35240 | ok=102821 dupImg=4301 conflict=282 bad=4795 | RAM=1260MB
+[10:15:37] step  17500 loss=0.3128 acc=95.8% lr=1.20e-04 526 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35271 | ok=102852 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:16:20] step  17700 loss=0.3197 acc=95.5% lr=1.20e-04 527 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35306 | ok=102887 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:17:02] step  17900 loss=0.3113 acc=96.1% lr=1.20e-04 527 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35334 | ok=102915 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:17:29] EVAL[periodic] step=18000 n=4992 acc=95.45% bacc=93.95% f1=93.76% | star:89.0 galaxy:96.8 quasar:91.7 nebula:92.7 planet:99.5
+[10:17:50] step  18100 loss=0.3118 acc=96.0% lr=1.20e-04 527 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35363 | ok=102944 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:18:33] step  18300 loss=0.3123 acc=95.9% lr=1.20e-04 528 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35390 | ok=102971 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:19:16] step  18500 loss=0.3108 acc=96.0% lr=1.20e-04 529 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35417 | ok=102998 dupImg=4301 conflict=282 bad=4795 | RAM=1261MB
+[10:19:59] step  18700 loss=0.3129 acc=96.0% lr=1.20e-04 529 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35450 | ok=103031 dupImg=4301 conflict=282 bad=4795 | RAM=1262MB
+[10:20:42] step  18900 loss=0.3105 acc=96.1% lr=1.20e-04 530 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35483 | ok=103064 dupImg=4301 conflict=282 bad=4795 | RAM=1262MB
+[10:21:08] EVAL[periodic] step=19000 n=4992 acc=95.51% bacc=93.94% f1=93.71% | star:89.3 galaxy:96.8 quasar:91.6 nebula:92.4 planet:99.6
+[10:21:29] step  19100 loss=0.3137 acc=95.8% lr=1.20e-04 530 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35518 | ok=103099 dupImg=4301 conflict=282 bad=4795 | RAM=1262MB
+[10:22:12] step  19300 loss=0.3061 acc=96.1% lr=1.20e-04 531 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35545 | ok=103126 dupImg=4301 conflict=282 bad=4795 | RAM=1262MB
+[10:22:55] step  19500 loss=0.3101 acc=96.0% lr=1.20e-04 531 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35576 | ok=103157 dupImg=4301 conflict=282 bad=4795 | RAM=1262MB
+[10:23:37] step  19700 loss=0.3049 acc=96.3% lr=1.20e-04 532 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35613 | ok=103194 dupImg=4301 conflict=282 bad=4795 | RAM=1263MB
+[10:24:21] step  19900 loss=0.3144 acc=96.0% lr=1.20e-04 532 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35653 | ok=103234 dupImg=4301 conflict=282 bad=4795 | RAM=1263MB
+[10:24:47] EVAL[periodic] step=20000 n=4992 acc=95.51% bacc=93.98% f1=93.66% | star:89.1 galaxy:96.7 quasar:92.2 nebula:92.4 planet:99.5
+[10:25:08] step  20100 loss=0.3105 acc=96.1% lr=1.20e-04 532 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35693 | ok=103274 dupImg=4301 conflict=282 bad=4795 | RAM=1263MB
+[10:25:51] step  20300 loss=0.3106 acc=96.0% lr=1.20e-04 533 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35730 | ok=103311 dupImg=4301 conflict=282 bad=4795 | RAM=1263MB
+[10:26:34] step  20500 loss=0.3094 acc=96.1% lr=1.20e-04 534 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35763 | ok=103344 dupImg=4301 conflict=282 bad=4795 | RAM=1264MB
+[10:27:17] step  20700 loss=0.3059 acc=96.1% lr=1.20e-04 534 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35801 | ok=103382 dupImg=4301 conflict=282 bad=4795 | RAM=1264MB
+[10:28:00] step  20900 loss=0.3102 acc=96.0% lr=1.20e-04 535 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35838 | ok=103419 dupImg=4301 conflict=282 bad=4795 | RAM=1264MB
+[10:28:26] EVAL[periodic] step=21000 n=4992 acc=95.45% bacc=93.93% f1=93.68% | star:89.0 galaxy:96.8 quasar:91.6 nebula:92.7 planet:99.5
+[10:28:48] step  21100 loss=0.3049 acc=96.1% lr=1.20e-04 535 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35881 | ok=103462 dupImg=4301 conflict=282 bad=4795 | RAM=1264MB
+[10:29:31] step  21300 loss=0.3107 acc=95.8% lr=1.20e-04 535 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35912 | ok=103493 dupImg=4301 conflict=282 bad=4795 | RAM=1265MB
+[10:30:14] step  21500 loss=0.3103 acc=96.1% lr=1.20e-04 536 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35953 | ok=103534 dupImg=4301 conflict=282 bad=4795 | RAM=1265MB
+[10:30:57] step  21700 loss=0.3083 acc=96.0% lr=1.20e-04 536 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=35994 | ok=103575 dupImg=4301 conflict=282 bad=4795 | RAM=1265MB
+[10:31:39] step  21900 loss=0.3113 acc=96.0% lr=1.20e-04 537 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=36032 | ok=103613 dupImg=4301 conflict=282 bad=4795 | RAM=1265MB
+[10:32:06] EVAL[periodic] step=22000 n=4992 acc=95.55% bacc=94.16% f1=93.93% | star:88.0 galaxy:97.0 quasar:92.2 nebula:93.9 planet:99.6
+[10:32:28] step  22100 loss=0.3033 acc=96.3% lr=1.20e-04 537 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=36071 | ok=103652 dupImg=4301 conflict=282 bad=4795 | RAM=1265MB
+[10:33:10] step  22300 loss=0.3112 acc=95.9% lr=1.20e-04 537 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=36101 | ok=103682 dupImg=4301 conflict=282 bad=4795 | RAM=1266MB
+[10:33:53] step  22500 loss=0.3091 acc=96.0% lr=1.20e-04 538 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=36132 | ok=103713 dupImg=4301 conflict=282 bad=4795 | RAM=1266MB
+[10:34:36] step  22700 loss=0.3100 acc=96.0% lr=1.20e-04 538 img/s [streaming] | star=16084 galaxy=30545 quasar=15753 nebula=5199 planet=36161 | ok=103742 dupImg=4301 conflict=282 bad=4795 | RAM=1266MB
+[10:34:43] weights saved -> /home/rsalas/Documentos/NASA_TRAINING/training/trained_net_stream_v3.pth (evaluation follows)
+[10:34:43] final evaluation (EMA weights, 8-fold TTA)
+[10:35:22] FINAL new model : acc=95.65% (95% CI 95.05%-96.18%) bacc=94.10% f1=93.94% | curated-only acc=97.43% (n=895) | source-balanced recall=88.50% | no-TTA acc 95.59%
+[10:35:22] BASELINE (old)  : acc=93.71% bacc=91.89% f1=91.19% | curated-only acc=97.32% | source-balanced recall=81.37% on the same held-out streamed images
+[10:35:22] dataset summary: {"star": 16084, "galaxy": 30545, "quasar": 15753, "nebula": 5199, "planet": 36168} | groups: {"star/apod": 253, "star/cds": 420, "star/nasa": 73, "star/press": 308, "star/sdss": 4515, "star/sdss_faint": 6012, "star/sdss_field": 4503, "galaxy/apod": 960, "galaxy/cds": 6004, "galaxy/commons": 3077, "galaxy/decals": 8004, "galaxy/gz": 6004, "galaxy/nasa": 474, "galaxy/press": 2019, "galaxy/sdss": 4003, "quasar/apod": 6, "quasar/nasa": 15, "quasar/press": 123, "quasar/sdss": 15609, "nebula/apod": 1336, "nebula/cds": 520, "nebula/commons": 2032, "nebula/nasa": 272, "nebula/press": 1039, "planet/apod": 269, "planet/cassini": 12002, "planet/juno": 4523, "planet/nasa": 10982, "planet/pj": 1866, "planet/press": 241, "planet/treks": 2504, "planet/voyager": 3781}
+[10:35:22] done.

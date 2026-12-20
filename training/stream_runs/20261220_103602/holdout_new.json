@@ -1,0 +1,465 @@
+{
+  "n": 3271,
+  "class_totals": {
+    "star": 48,
+    "galaxy": 1088,
+    "quasar": 7,
+    "nebula": 186,
+    "planet": 1942
+  },
+  "results": {
+    "training/trained_net.pth": {
+      "n": 3271,
+      "accuracy_ci95": [
+        0.9294707685062765,
+        0.945991421787141
+      ],
+      "curated_accuracy": null,
+      "curated_n": 0,
+      "source_balanced_recall": 0.7595539991105743,
+      "accuracy": 0.9382451849587282,
+      "balanced_accuracy": 0.6073718277550547,
+      "macro_f1": 0.6056136074382824,
+      "per_class": {
+        "star": {
+          "support": 48,
+          "recall": 0.22916666666666666,
+          "precision": 0.7857142857142857
+        },
+        "galaxy": {
+          "support": 1088,
+          "recall": 0.9466911764705882,
+          "precision": 0.9027169149868537
+        },
+        "quasar": {
+          "support": 7,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "nebula": {
+          "support": 186,
+          "recall": 0.9032258064516129,
+          "precision": 0.6746987951807228
+        },
+        "planet": {
+          "support": 1942,
+          "recall": 0.9577754891864058,
+          "precision": 0.9962506695232994
+        }
+      },
+      "per_group_acc": {
+        "galaxy/apod": {
+          "acc": 0.7619047619047619,
+          "n": 42
+        },
+        "galaxy/cds": {
+          "acc": 0.9817073170731707,
+          "n": 492
+        },
+        "galaxy/gz": {
+          "acc": 0.9417721518987342,
+          "n": 395
+        },
+        "galaxy/press": {
+          "acc": 0.89937106918239,
+          "n": 159
+        },
+        "nebula/apod": {
+          "acc": 0.9518072289156626,
+          "n": 83
+        },
+        "nebula/cds": {
+          "acc": 0.8181818181818182,
+          "n": 22
+        },
+        "nebula/press": {
+          "acc": 0.8765432098765432,
+          "n": 81
+        },
+        "planet/apod": {
+          "acc": 0.7777777777777778,
+          "n": 18
+        },
+        "planet/cassini": {
+          "acc": 0.9466192170818505,
+          "n": 1405
+        },
+        "planet/juno": {
+          "acc": 0.9932432432432432,
+          "n": 148
+        },
+        "planet/pj": {
+          "acc": 0.9921259842519685,
+          "n": 127
+        },
+        "planet/press": {
+          "acc": 0.9473684210526315,
+          "n": 19
+        },
+        "planet/treks": {
+          "acc": 1.0,
+          "n": 193
+        },
+        "planet/voyager": {
+          "acc": 1.0,
+          "n": 32
+        },
+        "quasar/press": {
+          "acc": 0.0,
+          "n": 7
+        },
+        "star/apod": {
+          "acc": 0.16666666666666666,
+          "n": 12
+        },
+        "star/cds": {
+          "acc": 0.045454545454545456,
+          "n": 22
+        },
+        "star/press": {
+          "acc": 0.5714285714285714,
+          "n": 14
+        }
+      },
+      "confusion": [
+        [
+          11,
+          22,
+          0,
+          14,
+          1
+        ],
+        [
+          0,
+          1030,
+          0,
+          54,
+          4
+        ],
+        [
+          0,
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          15,
+          0,
+          168,
+          1
+        ],
+        [
+          1,
+          68,
+          0,
+          13,
+          1860
+        ]
+      ]
+    },
+    "training/trained_net_stream_v3.pth": {
+      "n": 3271,
+      "accuracy_ci95": [
+        0.9819910975912597,
+        0.9899643093511707
+      ],
+      "curated_accuracy": null,
+      "curated_n": 0,
+      "source_balanced_recall": 0.8871275877238483,
+      "accuracy": 0.9865484561296239,
+      "balanced_accuracy": 0.749653281257023,
+      "macro_f1": 0.7515760245701723,
+      "per_class": {
+        "star": {
+          "support": 48,
+          "recall": 0.8125,
+          "precision": 0.8863636363636364
+        },
+        "galaxy": {
+          "support": 1088,
+          "recall": 0.9862132352941176,
+          "precision": 0.9889400921658986
+        },
+        "quasar": {
+          "support": 7,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "nebula": {
+          "support": 186,
+          "recall": 0.9516129032258065,
+          "precision": 0.8984771573604061
+        },
+        "planet": {
+          "support": 1942,
+          "recall": 0.9979402677651905,
+          "precision": 0.9984544049459042
+        }
+      },
+      "per_group_acc": {
+        "galaxy/apod": {
+          "acc": 0.9285714285714286,
+          "n": 42
+        },
+        "galaxy/cds": {
+          "acc": 0.9979674796747967,
+          "n": 492
+        },
+        "galaxy/gz": {
+          "acc": 1.0,
+          "n": 395
+        },
+        "galaxy/press": {
+          "acc": 0.9308176100628931,
+          "n": 159
+        },
+        "nebula/apod": {
+          "acc": 0.9518072289156626,
+          "n": 83
+        },
+        "nebula/cds": {
+          "acc": 1.0,
+          "n": 22
+        },
+        "nebula/press": {
+          "acc": 0.9382716049382716,
+          "n": 81
+        },
+        "planet/apod": {
+          "acc": 0.9444444444444444,
+          "n": 18
+        },
+        "planet/cassini": {
+          "acc": 0.998576512455516,
+          "n": 1405
+        },
+        "planet/juno": {
+          "acc": 1.0,
+          "n": 148
+        },
+        "planet/pj": {
+          "acc": 0.9921259842519685,
+          "n": 127
+        },
+        "planet/press": {
+          "acc": 1.0,
+          "n": 19
+        },
+        "planet/treks": {
+          "acc": 1.0,
+          "n": 193
+        },
+        "planet/voyager": {
+          "acc": 1.0,
+          "n": 32
+        },
+        "quasar/press": {
+          "acc": 0.0,
+          "n": 7
+        },
+        "star/apod": {
+          "acc": 0.5,
+          "n": 12
+        },
+        "star/cds": {
+          "acc": 1.0,
+          "n": 22
+        },
+        "star/press": {
+          "acc": 0.7857142857142857,
+          "n": 14
+        }
+      },
+      "confusion": [
+        [
+          39,
+          1,
+          1,
+          6,
+          1
+        ],
+        [
+          1,
+          1073,
+          2,
+          11,
+          1
+        ],
+        [
+          1,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          5,
+          1,
+          177,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          2,
+          1938
+        ]
+      ]
+    },
+    "training/trained_net_stream_v3_final.pth": {
+      "n": 3271,
+      "accuracy_ci95": [
+        0.9805986813005575,
+        0.9889138593975944
+      ],
+      "curated_accuracy": null,
+      "curated_n": 0,
+      "source_balanced_recall": 0.8751287605837874,
+      "accuracy": 0.9853255885050444,
+      "balanced_accuracy": 0.742422481974086,
+      "macro_f1": 0.7479501033229798,
+      "per_class": {
+        "star": {
+          "support": 48,
+          "recall": 0.7916666666666666,
+          "precision": 0.9047619047619048
+        },
+        "galaxy": {
+          "support": 1088,
+          "recall": 0.9880514705882353,
+          "precision": 0.9862385321100917
+        },
+        "quasar": {
+          "support": 7,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "nebula": {
+          "support": 186,
+          "recall": 0.9354838709677419,
+          "precision": 0.8877551020408163
+        },
+        "planet": {
+          "support": 1942,
+          "recall": 0.9969104016477858,
+          "precision": 0.9974240082431737
+        }
+      },
+      "per_group_acc": {
+        "galaxy/apod": {
+          "acc": 0.9285714285714286,
+          "n": 42
+        },
+        "galaxy/cds": {
+          "acc": 0.9979674796747967,
+          "n": 492
+        },
+        "galaxy/gz": {
+          "acc": 1.0,
+          "n": 395
+        },
+        "galaxy/press": {
+          "acc": 0.9433962264150944,
+          "n": 159
+        },
+        "nebula/apod": {
+          "acc": 0.9518072289156626,
+          "n": 83
+        },
+        "nebula/cds": {
+          "acc": 1.0,
+          "n": 22
+        },
+        "nebula/press": {
+          "acc": 0.9012345679012346,
+          "n": 81
+        },
+        "planet/apod": {
+          "acc": 0.8888888888888888,
+          "n": 18
+        },
+        "planet/cassini": {
+          "acc": 0.998576512455516,
+          "n": 1405
+        },
+        "planet/juno": {
+          "acc": 1.0,
+          "n": 148
+        },
+        "planet/pj": {
+          "acc": 0.9921259842519685,
+          "n": 127
+        },
+        "planet/press": {
+          "acc": 0.9473684210526315,
+          "n": 19
+        },
+        "planet/treks": {
+          "acc": 1.0,
+          "n": 193
+        },
+        "planet/voyager": {
+          "acc": 1.0,
+          "n": 32
+        },
+        "quasar/press": {
+          "acc": 0.0,
+          "n": 7
+        },
+        "star/apod": {
+          "acc": 0.4166666666666667,
+          "n": 12
+        },
+        "star/cds": {
+          "acc": 1.0,
+          "n": 22
+        },
+        "star/press": {
+          "acc": 0.7857142857142857,
+          "n": 14
+        }
+      },
+      "confusion": [
+        [
+          38,
+          2,
+          1,
+          6,
+          1
+        ],
+        [
+          2,
+          1075,
+          1,
+          10,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          7,
+          0,
+          174,
+          3
+        ],
+        [
+          0,
+          1,
+          0,
+          5,
+          1936
+        ]
+      ]
+    }
+  }
+}

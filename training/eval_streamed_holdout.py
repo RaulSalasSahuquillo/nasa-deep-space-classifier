@@ -21,7 +21,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stream_train import build_model, metrics_from, predict  # noqa: E402
 from streaming import CLASS_NAMES  # noqa: E402
-from streaming.sources import build_recipe  # noqa: E402
+from streaming.sources import build_recipe, run_with_retry  # noqa: E402
 from streaming.store import ImageStore  # noqa: E402
 
 TRAINING_DIR = Path(__file__).resolve().parent
@@ -32,17 +32,27 @@ def main():
     ap.add_argument("--weights", nargs="+", type=Path, required=True)
     ap.add_argument("--target", type=int, default=20000, help="recipe size (controls how many candidates are crawled)")
     ap.add_argument("--timeout-min", type=float, default=25)
+    ap.add_argument("--recipe", choices=["v2", "new", "v3"], default="v2",
+                    help="v2 = the sources of the 1.2 Flash run; new = only the v3 providers; v3 = both")
     ap.add_argument("--out", type=Path, default=None, help="optional JSON file with the metrics")
     args = ap.parse_args()
 
     store = ImageStore(val_fraction=0.05, seed=0)  # identical split to training
     store.only_val = True
     stop = threading.Event()
-    sources = [s for s in build_recipe(args.target) if s.name != "esa_hubble"]
+    v2_names = {s.name for s in build_recipe(args.target)}
+    if args.recipe == "v2":
+        sources = [s for s in build_recipe(args.target) if s.name != "esa_hubble"]
+    else:
+        from streaming.recipe import build_recipe_v3
+
+        sources = build_recipe_v3(args.target)
+        if args.recipe == "new":
+            sources = [s for s in sources if s.name not in v2_names]
     for s in sources:
         if s.name == "decals_galaxies":
             s.quota = 300
-    threads = [threading.Thread(target=s.run, args=(store, stop), daemon=True) for s in sources]
+    threads = [threading.Thread(target=run_with_retry, args=(s, store, stop), daemon=True) for s in sources]
     for t in threads:
         t.start()
     t0 = time.time()

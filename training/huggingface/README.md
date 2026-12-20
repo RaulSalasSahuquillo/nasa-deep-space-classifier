@@ -29,15 +29,15 @@ model-index:
       name: Astronomical Deep Space Image Classification
     metrics:
     - type: accuracy
-      value: 93.4
-      name: Held-out streamed accuracy (1.2 Flash)
+      value: 95.7
+      name: Held-out streamed accuracy (1.3 Flash, mixed sources)
 ---
 
-# `astroclass_ai` (1.2 Flash) — NASA Deep Space Image Classifier
+# `astroclass_ai` (1.3 Flash) — NASA Deep Space Image Classifier
 
-> **Astrophysical Deep Learning Backbone (ResNet-34)** trained on ~70,500 images streamed from SDSS, DECaLS, the NASA Images API, ESA/Hubble and Wikimedia Commons (1.2 Flash), on top of the observational data from NASA Astronomy Picture of the Day (APOD) and the Mikulski Archive for Space Telescopes (MAST Hubble Space Telescope) used by earlier versions, with a local **Qwen 2.5** validator for auditing.
+> **Astrophysical Deep Learning Backbone (ResNet-34)** trained on ~100,600 images streamed from SDSS, DECaLS, catalogue renderings through CDS, observatory press archives, APOD, Galaxy Zoo HST and spacecraft archives (1.3 Flash, continuing from 1.2 Flash), on top of the observational data from NASA Astronomy Picture of the Day (APOD) and the Mikulski Archive for Space Telescopes (MAST Hubble Space Telescope) used by earlier versions, with a local **Qwen 2.5** validator for auditing.
 
-* **Version:** `1.2 Flash` (tag `v1.2-flash`, large-scale streaming fine-tune)
+* **Version:** `1.3 Flash` (tag `v1.3-flash`, streaming fine-tune of 1.2 Flash on star clusters, nebulae and spacecraft imagery)
 * **Author:** Raúl Salas Sahuquillo
 * **GitHub Repository:** [RaulSalasSahuquillo/nasa-image-training](https://github.com/RaulSalasSahuquillo/nasa-image-training)
 * **Project Web Portal:** [NASA Deep Space Classifier Web](https://raulsalassahuquillo.github.io/nasa-deep-space-classifier-website/)
@@ -49,7 +49,8 @@ model-index:
 
 | Version | Status | Model Weights (`astroclass_ai.pth`) | Description |
 | :---: | :---: | :---: | :--- |
-| **`1.2 Flash`** (tag `v1.2-flash`) | **Latest** | **Updated** (streaming fine-tune, 23.6k steps, EMA weights) | Trained on ~70,500 streamed images (star 20,250 / galaxy 21,293 / quasar 18,361 / planet 8,509 / nebula 2,128) with word-bounded label filters, near-duplicate removal and a held-out evaluation. 93.4% accuracy on held-out streamed images and 87.1% on 85 independently labelled real-world pictures (v1.0: 71.8%). See *Evaluation & Known Limitations* below. |
+| **`1.3 Flash`** (tag `v1.3-flash`) | **Latest** | **Updated** (continued from 1.2 Flash, 37.2k steps in 2 stages, EMA weights) | Trained on ~100,600 streamed images (star 15,599 / galaxy 32,803 / quasar 14,600 / planet 32,410 / nebula 5,200) with a fixed duplicate filter, leak-free splits and new sources (catalogue renderings, press archives, APOD, Galaxy Zoo HST, Cassini/Voyager/JunoCam). 92.9% on 85 independently labelled real pictures (1.2 Flash: 87.1%); star clusters 22.9% -> 79.2% on held-out new-source images. See *Evaluation & Known Limitations* below. |
+| **`1.2 Flash`** (tag `v1.2-flash`) | Previous | **Updated** (streaming fine-tune, 23.6k steps, EMA weights) | Trained on ~70,500 streamed images (star 20,250 / galaxy 21,293 / quasar 18,361 / planet 8,509 / nebula 2,128) with word-bounded label filters, near-duplicate removal and a held-out evaluation. 93.4% accuracy on held-out streamed images and 87.1% on 85 independently labelled real-world pictures (v1.0: 71.8%). See *Evaluation & Known Limitations* below. |
 | **`v1.1.0`** | Previous | **Updated** (Qwen 2.5 In-Process Supervised) | Model weights refined with 203 adaptive online gradient descent steps guided by local Qwen 2.5 astronomical evaluation and astrophysical feature extraction. Enhanced distinction of stellar cores, faint nebular structures, and sensor artifacts. |
 | **`v1.0.0`** | Historical | Baseline (25 Epochs) | Initial release trained on APOD and MAST Hubble Space Telescope imagery using ResNet-34 transfer learning. |
 
@@ -80,11 +81,11 @@ from torchvision.models import resnet34
 from PIL import Image
 from huggingface_hub import hf_hub_download
 
-# 1. Download weights from Hugging Face Hub (1.2 Flash)
+# 1. Download weights from Hugging Face Hub (1.3 Flash)
 model_path = hf_hub_download(
     repo_id="RaulSalasSahuquillo/astroclass_ai",
     filename="astroclass_ai.pth",
-    revision="main"  # or revision="v1.2-flash"
+    revision="main"  # or revision="v1.3-flash"
 )
 
 # 2. Instantiate ResNet-34 with 5-class classification head
@@ -122,28 +123,36 @@ print(f"Prediction: {classes[predicted_idx]} ({probabilities[predicted_idx]*100:
 
 ---
 
-## Evaluation & Known Limitations (1.2 Flash)
+## Evaluation & Known Limitations (1.3 Flash)
 
-**Training data (streamed into RAM, never stored on disk):** `star` 20,250 (SDSS spectroscopic stars + NASA/ESA), `galaxy` 21,293 (DECaLS, SDSS, Commons, NASA, ESA), `quasar` 18,361 (SDSS spectroscopic QSOs + NASA/ESA), `planet` 8,509 (NASA Images API), `nebula` 2,128 (Commons, NASA, ESA). `nebula` and `planet` are smaller because the reachable archives hold fewer well-labelled images.
+**Training data (streamed into RAM, never stored on disk):** `star` 15,599 (SDSS spectroscopic stars, catalogue renderings of globular/open clusters, press, APOD), `galaxy` 32,803 (DECaLS, SDSS, catalogue renderings, Galaxy Zoo HST, Commons, press, APOD), `quasar` 14,600 (SDSS spectroscopic QSOs + press/NASA), `planet` 32,410 (NASA Images API, Cassini, Voyager, JunoCam, Solar System Treks, Photojournal), `nebula` 5,200 (Commons, APOD, press, catalogue renderings, NASA).
 
-| Evaluation | 1.2 Flash | v1.0 baseline |
-| :--- | ---: | ---: |
-| Held-out streamed images (n = 4,131) | **93.4%** acc. / 93.8% balanced | 36.7% / 45.9% |
-| Held-out, curated sources only (NASA/Commons, n = 898) | **97.0%** | 75.1% |
-| 85 real pictures labelled independently by 3 reviewers each | **87.1%** (74/85) | 71.8% (61/85) |
+| Evaluation | 1.3 Flash | 1.2 Flash | v1.0 |
+| :--- | ---: | ---: | ---: |
+| 85 real pictures labelled independently by 3 reviewers each | **92.9%** (79/85) | 87.1% (74/85) | 71.8% (61/85) |
+| Held-out images, new sources (n = 3,271) | **98.5%** | 93.8% | n/a |
+| Held-out images, 1.2 Flash sources (n = 2,912) | 93.5% | 93.6% | n/a |
 
-1.2 Flash per-class recall on the held-out set: `star` 90.6%, `galaxy` 97.2%, `quasar` 89.9%, `nebula` 91.7%, `planet` 99.5%. The v1.0 baseline scores low on the held-out set mainly because it never saw SDSS-style `star` and `quasar` cutouts.
+1.3 Flash per-class results on the real pictures: `star` 6/6, `galaxy` 26/27, `quasar` 0/3, `nebula` 36/38, `planet` 11/11. On the held-out new-source images star clusters improve from 22.9% to 79.2% (48 images), Cassini planets from 94.7% to 99.9%, APOD galaxies from 76.2% to 92.9% and Galaxy Zoo HST galaxies from 94.2% to 100%. On the held-out 1.2 Flash sources it ties 1.2 Flash overall: `quasar` recall rises (87.9% -> 92.7%) while SDSS galaxies (94.1% -> 89.3%) and faint SDSS stars (77.9% -> 70.9%) lose points.
 
 **Known limitations**
-* Globular clusters (e.g. 47 Tucanae, M10) are often classified as `galaxy`; `star` training data is mostly SDSS cutouts.
-* Real quasars, pulsars and jets (M87 jet, Vela pulsar) are not recognised reliably; `quasar` is almost entirely SDSS point sources that look like stars.
-* `nebula` has few images (2,128, ~100 held out), so its recall estimate is noisy.
+* Real quasars, pulsars and jets (M87 jet, Vela pulsar) are still not recognised (0/3 real pictures, 0/7 held-out); `quasar` is almost entirely SDSS point sources that look like stars.
+* Star clusters with visible nebulosity (Pleiades, NGC 6357) are called `star` where reviewers said `nebula`.
+* `planet` is mostly spacecraft imagery (37% grayscale Cassini/Voyager); amateur planetary photography is under-represented.
 * There is no "other" class: Moon, Milky Way landscapes, comets or meteor showers are forced into one of the five classes.
+* About 2,800 APOD pictures (owned by their photographers) are part of the training data.
 * The real-picture labels come from independent reviewers (not astronomers) and `star` (6) / `quasar` (3) have very few samples there.
 
 ---
 
 ## Training Details & Hyperparameters
+
+### 1.3 Flash
+* **Architecture:** ResNet-34, 5-class head (unchanged, continues from the 1.2 Flash weights).
+* **Data:** ~100,600 images streamed from 31 sources (see the changelog); 5% held out by image id / sky position / observation sequence; content de-duplication only for curated press groups.
+* **Optimization:** two stages, 22,733 + 14,506 steps; AdamW (lr 1.2e-4 then 8e-5, head x2, weight decay 0.02), label smoothing 0.05, batch 128, bf16 autocast, EMA weights (0.9985), 176 px while streaming and 224 px in the final 6,000-step cosine decay.
+* **Augmentations (GPU):** free rotation, flips, zoom/crop, gamma and contrast stretch, noise, blur, random grayscale.
+* **Sampling:** class-balanced, source-weighted.
 
 ### 1.2 Flash
 * **Architecture:** ResNet-34, 5-class head (unchanged, drop-in replacement).

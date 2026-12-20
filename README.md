@@ -85,35 +85,38 @@ The deep space observation model categorizes imagery into five distinct astrophy
   <img src="readme_assets/divider.svg" width="100%" alt="Section Divider" />
 </p>
 
-## Model Comparison: 1.2 Flash vs Previous Model
+## Model Comparison: 1.3 Flash vs Previous Versions
 
-`1.2 Flash` (`training/trained_net.pth`) is a drop-in replacement: same ResNet-34, same five classes. It was trained on ~70,500 images streamed into RAM from SDSS, DECaLS, the NASA Images API, ESA/Hubble and Wikimedia Commons (see [MODEL_CHANGELOG.md](MODEL_CHANGELOG.md)). The previous model is `v1.0` (`trained_net.pth.backup`, 25 epochs on ~5,000 images). The weights file that was in `trained_net.pth` before this release had degraded (near-uniform outputs) and is shown for completeness.
+`1.3 Flash` is a drop-in replacement: same ResNet-34, same five classes. It continues from the `1.2 Flash` weights and was trained on ~100,600 images streamed into RAM (nothing is stored on disk) from SDSS, DECaLS, VizieR/OpenNGC catalogues rendered through CDS, observatory press archives, APOD, Galaxy Zoo HST and spacecraft archives (see [MODEL_CHANGELOG.md](MODEL_CHANGELOG.md) and [training/STREAMING.md](training/STREAMING.md)). `1.2 Flash` was trained on ~70,500 images and `v1.0` on ~5,000.
 
-| Metric | **1.2 Flash** (new) | v1.0 (previous) | Degraded `trained_net.pth` (replaced) |
+| Metric | **1.3 Flash** (new) | 1.2 Flash | v1.0 |
 | :--- | :---: | :---: | :---: |
-| **Held-out streamed images**, accuracy (n = 4,131) | **93.4%** | 36.7% | 25.6% |
-| Held-out streamed images, balanced accuracy | **93.8%** | 45.9% | 22.3% |
-| Held-out, curated sources only (NASA/Commons, n = 898) | **97.0%** | 75.1% | 22.3% |
-| **Real-world pictures**, accuracy (85 images, 3 independent reviewers each) | **87.1%** (74/85) | 71.8% (61/85) | 38.8% (33/85) |
-| Training images | ~70,500 | ~5,000 | ~5,000 |
-| Training time / hardware | ~120 min, RTX 4060 Laptop | 25 epochs, Colab T4 | 25 epochs, Colab T4 |
+| **Real-world pictures**, accuracy (85 images, 3 independent reviewers each) | **92.9%** (79/85) | 87.1% (74/85) | 71.8% (61/85) |
+| Held-out images, **new sources** (n = 3,271), accuracy | **98.5%** | 93.8% | not evaluated |
+| Held-out images, **new sources**, source-balanced recall | **87.5%** | 76.0% | not evaluated |
+| Held-out images, **1.2 Flash sources** (n = 2,912), accuracy | 93.5% | 93.6% | not evaluated |
+| Training images | ~100,600 | ~70,500 | ~5,000 |
+| Training time / hardware | ~166 min (2 stages), RTX 4060 Laptop | ~120 min, RTX 4060 Laptop | 25 epochs, Colab T4 |
 | Inference input / output | 224x224 RGB, 5 classes | identical | identical |
 
 **Per-class results**
 
-| Class | Held-out recall: 1.2 Flash | Held-out recall: v1.0 | Real-world: 1.2 Flash | Real-world: v1.0 |
+| Class | Real-world: 1.3 Flash | Real-world: 1.2 Flash | Real-world: v1.0 | Held-out (old sources) recall: 1.3 / 1.2 Flash |
 | :--- | :---: | :---: | :---: | :---: |
-| `star` | **90.6%** | 1.6% | 2/6 | 2/6 |
-| `galaxy` | **97.2%** | 90.6% | **25/27** | 18/27 |
-| `quasar` | **89.9%** | 2.1% | 0/3 | 1/3 |
-| `nebula` | **91.7%** | 56.1% | **37/38** | 31/38 |
-| `planet` | **99.5%** | 78.9% | 10/11 | 9/11 |
+| `star` | **6/6** | 2/6 | 2/6 | 87.5% / 90.2% |
+| `galaxy` | 26/27 | 25/27 | 18/27 | 95.3% / 96.7% |
+| `quasar` | 0/3 | 0/3 | 1/3 | **92.7%** / 87.9% |
+| `nebula` | 36/38 | 37/38 | 31/38 | 91.8% / 91.2% |
+| `planet` | **11/11** | 10/11 | 9/11 | 98.9% / 99.4% |
+
+**Where 1.3 Flash gains most** (held-out images from the new sources, 1.2 Flash -> 1.3 Flash): star clusters 22.9% -> **79.2%** (only 48 images), Cassini planets 94.7% -> **99.9%**, APOD galaxies 76.2% -> **92.9%**, Galaxy Zoo HST galaxies 94.2% -> **100%**, press galaxies 89.9% -> **94.3%**.
 
 > **How to read this**
-> * The held-out set is a 5% split chosen by an image-id hash, never used for training. v1.0 scores low there mainly because it never saw SDSS-style `star` and `quasar` cutouts, so the *real-world* rows are the fairer comparison.
+> * Each held-out set is a 5% split chosen by a hash of the image id, sky position or observation sequence, never used for training. The two sets are separate because the old sources are the only ones all three versions could have been compared on in the past, and the new ones are where 1.3 Flash learned something new.
+> * On the 1.2 Flash sources 1.3 Flash ties 1.2 Flash overall: `quasar` gains, but SDSS galaxies (94.1% -> 89.3%) and faint SDSS stars (77.9% -> 70.9%) lose points.
 > * Real-world labels come from independent reviewers (not astronomers). `star` (6) and `quasar` (3) have very few samples, so their per-class numbers are noisy. 18 pictures that fit none of the five classes (Moon, meteor showers, landscapes...) were excluded.
-> * The `v1.1.0` weights published on Hugging Face were not re-evaluated here, so they are not in the table (their reported 94.2% was measured on a different test set).
-> * Known weak spots of 1.2 Flash: globular clusters are often called `galaxy`, real quasars/pulsars/jets are not recognised reliably, and `nebula` has the fewest training images (2,128). Details in the changelog.
+> * The `v1.1.0` weights published on Hugging Face and v1.0 were not re-evaluated on the held-out sets, so they appear only in the real-picture row (v1.0) or not at all (v1.1.0, whose reported 94.2% was measured on a different test set).
+> * Known weak spots of 1.3 Flash: real quasars, pulsars and jets are still not recognised (0/3), `planet` is mostly spacecraft imagery, and there is no "other" class. Details in the changelog.
 
 <p align="center">
   <img src="readme_assets/divider.svg" width="100%" alt="Section Divider" />
@@ -336,12 +339,14 @@ Open and execute the interactive notebooks in Jupyter or VS Code:
 * `training/network_training.ipynb` — Train the ResNet-34 model and export `trained_net.pth`.
 * `network_sorting/image_classifier.ipynb` — Run inference and populate `classified_images.db`.
 
-For the large-scale streaming fine-tune used by `1.2 Flash` (images go straight to RAM, nothing is saved to disk), run:
+For the large-scale streaming fine-tune used by `1.2 Flash` and `1.3 Flash` (images go straight to RAM, nothing is saved to disk), run:
 
 ```bash
 python training/stream_train.py --target 20000
-python training/eval_streamed_holdout.py --weights training/trained_net.pth.backup training/trained_net.pth
+python training/eval_streamed_holdout.py --weights training/trained_net.pth.backup training/trained_net_stream.pth training/trained_net.pth   # v1.0, 1.2 Flash, 1.3 Flash
 ```
+
+The `1.3 Flash` recipe (`--recipe v3`: catalogue renderings, observatory press archives, APOD, spacecraft imagery, continuing from the `1.2 Flash` weights) is documented in [training/STREAMING.md](training/STREAMING.md).
 
 ### <img src="readme_assets/rel-36-30.svg" width="36px" valign="middle" alt="Step 5" /> Step 5: Audit & Train Neural Network with In-Process Qwen AI
 
