@@ -38,6 +38,15 @@ checkpoints/
 runs/
 weights_backup/
 
+# Streaming training runs (training/stream_runs/<timestamp>/): keep the logs, metrics and plots,
+# never the per-run weight copies (best_ema / last_ema / final_ema, 85 MB each). The released
+# weights are training/trained_net.pth and the Hugging Face tags.
+training/stream_runs/*/*.pth
+training/stream_runs/*/*.pth.tmp
+# Intermediate weights of multi-stage runs (the final stage is trained_net_stream_v3_final.pth,
+# identical to training/trained_net.pth, so Git stores it only once).
+training/trained_net_stream_v3.pth
+
 # SQLite Databases & Local Runtime Storage (User Machine Paths & State)
 *.db
 *.sqlite
